@@ -142,6 +142,27 @@
     .card.card-link { position: relative; cursor: pointer; }
     .card.card-link .title-link::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
     .card.card-link p a { position: relative; z-index: 1; }
+    /* Project cards: screenshot background under a dark tint so the white text stays readable */
+    .card.shot {
+      --tint: linear-gradient(90deg, rgba(20,20,22,0.9) 0%, rgba(20,20,22,0.84) 55%, rgba(20,20,22,0.68) 100%);
+      background-color: #1a1a1c; background-repeat: no-repeat;
+      background-size: cover; background-position: right center;
+      background-image: var(--tint), var(--shot);
+      border-color: transparent; color: rgba(255,255,255,0.88);
+    }
+    .card.shot h3, .card.shot a { color: #fff; }
+    .card.shot .meta { color: rgba(255,255,255,0.72); }
+    .card.shot .status { color: #8fd69c; }
+    .card.shot .status .dot { background: #8fd69c; }
+    #proj-dashboard { --shot: url("images/cards/nyc-dashboard.jpg"); }
+    #proj-walmart { --shot: url("images/cards/walmart.jpg"); }
+    #proj-condo { --shot: url("images/cards/condo.jpg"); }
+    #proj-dental { --shot: url("images/cards/dental.jpg"); }
+    #proj-prompt-coach { --shot: url("images/cards/prompt-coach.jpg"); }
+    #proj-prompt-coach.shot { background-position: center 75%; }
+    @media (max-width: 743px) {
+      .card.shot { --tint: linear-gradient(rgba(20,20,22,0.82), rgba(20,20,22,0.82)); }
+    }
 
     /* Creative work carousel */
     .work-intro { margin-top: 40px; margin-bottom: 0; }
@@ -441,7 +462,7 @@
       <div class="wrap">
         <h2>Projects</h2>
 
-        <div class="card card-link" id="proj-dashboard">
+        <div class="card card-link shot" id="proj-dashboard">
           <h3><a class="title-link" href="nyc-dashboard.html">NYC Property Market Dashboard <span class="arrow">&rarr;</span></a></h3>
           <div class="meta">Python · Plotly Dash · Render</div>
           <div class="status"><span class="dot"></span>Project completed</div>
@@ -450,7 +471,7 @@
           <p class="meta" style="margin: 6px 0 0; font-size: 13px;">The live dashboard can take up to a minute to load the first time.</p>
         </div>
 
-        <div class="card card-link" id="proj-walmart">
+        <div class="card card-link shot" id="proj-walmart">
           <h3><a class="title-link" href="walmart-sales.html">Walmart Retail Sales Analysis <span class="arrow">&rarr;</span></a></h3>
           <div class="meta">R · Regression Modeling</div>
           <div class="status"><span class="dot"></span>Project completed</div>
@@ -458,7 +479,7 @@
           <p><a href="walmart-sales.html">Read the write-up</a><a href="https://github.com/xixi0817/walmart_sales_analysis">Code</a></p>
         </div>
 
-        <div class="card card-link" id="proj-condo">
+        <div class="card card-link shot" id="proj-condo">
           <h3><a class="title-link" href="condo-valuation.html">NYC Condominium Valuation <span class="arrow">&rarr;</span></a></h3>
           <div class="meta">Python · Linear Regression · Random Forest</div>
           <div class="status"><span class="dot"></span>Project completed</div>
@@ -466,7 +487,7 @@
           <p><a href="condo-valuation.html">Read the write-up</a></p>
         </div>
 
-        <div class="card card-link" id="proj-dental">
+        <div class="card card-link shot" id="proj-dental">
           <h3><a class="title-link" href="dental-database.html">BrightSmile Dental Database <span class="arrow">&rarr;</span></a></h3>
           <div class="meta">SQL · Microsoft Access</div>
           <div class="status"><span class="dot"></span>Project completed</div>
@@ -474,7 +495,7 @@
           <p><a href="dental-database.html">Read the write-up</a><a href="https://www.youtube.com/watch?v=54yVU4n7h6s">Watch the demo</a><a href="https://github.com/xixi0817/brightsmile_dental_database">Code</a></p>
         </div>
 
-        <div class="card card-link" id="proj-prompt-coach">
+        <div class="card card-link shot" id="proj-prompt-coach">
           <h3><a class="title-link" href="prompt-coach.html">Prompt &amp; Mode Coach <span class="arrow">&rarr;</span></a></h3>
           <div class="meta">JavaScript · HTML &amp; CSS · Anthropic API</div>
           <div class="status"><span class="dot"></span>Project completed</div>
