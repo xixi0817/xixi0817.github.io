@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt &amp; Mode Coach | Xixi (Cecilia) Lin</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Prompt &amp; Mode Coach: a web app that checks your data, picks where the work should happen, scores your AI prompt, and rewrites it. CIS 9559 project by Xixi (Cecilia) Lin.">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --ink: #111111;
+      --muted: #6b6b6b;
+      --line: #e6e1d6;
+      --bg: #ffffff;
+      --soft: #f4f1ea;
+      --accent: #c9a46a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body { font-family: "DM Sans", sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; font-size: 16px; }
+    a { color: var(--ink); }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    .wide { max-width: 960px; }
+
+    nav { position: sticky; top: 0; z-index: 10; background: var(--soft); box-shadow: 0 1px 0 rgba(0,0,0,0.08); }
+    nav .wrap { max-width: 860px; display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    nav .name { font-family: "DM Serif Display", serif; color: var(--ink); text-decoration: none; font-size: 18px; }
+    nav .back { color: var(--ink); text-decoration: none; font-size: 15px; }
+    nav .back:hover { color: #555; }
+
+    .intro { padding: 64px 0 40px; border-bottom: 1px solid var(--line); }
+    .kicker { color: #9a7a3f; letter-spacing: 3px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+    h1 { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 42px; line-height: 1.15; color: var(--ink); margin: 12px 0 14px; }
+    .lead { font-size: 19px; color: #333; }
+    .meta { margin-top: 18px; color: var(--muted); font-size: 14px; }
+    .actions { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: 500; border: 1px solid var(--ink); color: var(--ink); transition: background 0.2s ease, color 0.2s ease; }
+    .btn.solid, .btn:hover { background: var(--ink); color: #fff; }
+    .actions:hover .btn.solid:not(:hover) { background: transparent; color: var(--ink); }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 36px; }
+    .stat { background: var(--soft); border-radius: 10px; padding: 16px 18px; }
+    .stat b { display: block; font-family: "DM Serif Display", serif; font-weight: 400; font-size: 28px; color: var(--ink); line-height: 1.2; }
+    .stat span { font-size: 13px; color: var(--muted); }
+
+    section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+    h2 { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 28px; color: var(--ink); margin-bottom: 18px; }
+    h3 { font-size: 17px; color: var(--ink); margin: 26px 0 8px; }
+    p + p { margin-top: 14px; }
+    ul { padding-left: 20px; margin-top: 10px; }
+    li + li { margin-top: 8px; }
+    .num { font-weight: 600; color: var(--ink); }
+
+    figure { margin: 28px 0 8px; }
+    figure img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 36px rgba(0,0,0,0.07); }
+    .fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .fig-grid figure { margin-bottom: 0; }
+    .includes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; padding-left: 0; list-style: none; }
+    .includes li { margin: 0; padding-left: 14px; border-left: 2px solid var(--line); }
+    .includes b { display: block; color: var(--ink); font-weight: 600; }
+    figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 15px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    th { font-size: 13px; color: var(--muted); font-weight: 500; }
+    td.r { text-align: right; font-variant-numeric: tabular-nums; }
+    th.r { text-align: right; }
+
+    table + p { margin-top: 16px; }
+    .video { position: relative; aspect-ratio: 16 / 9; margin-top: 28px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .note { background: var(--soft); border-left: 3px solid var(--accent); padding: 14px 18px; margin-top: 18px; font-size: 15px; }
+    .todo { background: #fff6e0; border: 1px dashed #d9b36b; padding: 14px 18px; border-radius: 8px; font-size: 15px; }
+
+    footer { background: var(--soft); color: var(--muted); padding: 40px 0 60px; font-size: 14px; }
+    footer .wrap { max-width: 860px; }
+    footer strong { color: var(--ink); font-family: "DM Serif Display", serif; font-size: 17px; font-weight: 400; }
+
+    @media (max-width: 743px) {
+      h1 { font-size: 32px; }
+      .lead { font-size: 17px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .fig-grid, .includes { grid-template-columns: 1fr; }
+      nav .name { font-size: 16px; }
+      table { font-size: 14px; }
+    }
+    .keyf { margin-top: 28px; background: var(--soft); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px 22px; }
+    .keyf .keyf-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6a35; margin-bottom: 8px; }
+    .keyf ul { margin: 0; padding-left: 18px; }
+    .keyf li { font-size: 15px; line-height: 1.6; margin: 4px 0; }
+    pre.prompt { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin-top: 16px; font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); }
+    .narrow { max-width: 600px; }
+    .cta { margin-top: 22px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a class="name" href="index.html">Xixi (Cecilia) Lin</a>
+      <a class="back" href="index.html#projects">&larr; All projects</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="intro">
+      <div class="wrap">
+        <div class="kicker">Project · Generative AI</div>
+        <h1>Prompt &amp; Mode Coach</h1>
+        <p class="lead">A web app that reviews an AI prompt before you run it: is the data safe to share, where should the work happen, and how can the prompt be stronger?</p>
+        <p class="meta">JavaScript · HTML &amp; CSS · Anthropic API &nbsp;|&nbsp; Course project, Baruch College CIS 9559 (AI for Business)</p>
+        <div class="actions">
+          <a class="btn solid" href="/prompt-coach/">Go ahead, have fun with the Prompt Coach</a>
+          <a class="btn" href="https://github.com/xixi0817/prompt-coach">View the code</a>
+        </div>
+        <div class="keyf">
+          <div class="keyf-label">Key points</div>
+          <ul>
+            <li>Checks a prompt for confidential, regulated, or personal data before anything else, and says STOP when the data isn't safe to share.</li>
+            <li>Picks where the work should happen (Project, Chat, Temporary Chat, or not a chat task) by asking four questions in order.</li>
+            <li>Scores the prompt on six dimensions, then gives a copy-ready rewrite and the follow-up questions that would raise the score.</li>
+          </ul>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>6</b><span>scoring dimensions, 1 to 5 each</span></div>
+          <div class="stat"><b>4</b><span>questions to choose the mode</span></div>
+          <div class="stat"><b>12</b><span>sample prompts to try</span></div>
+          <div class="stat"><b>0</b><span>sign-ups: runs in your browser</span></div>
+        </div>
+      </div>
+      <div class="wrap wide">
+        <figure>
+          <img src="images/prompt-coach/hero.jpg" alt="Prompt &amp; Mode Coach with the prompt Analyze this data. on the left and its review on the right: 6 out of 30, Weak, Data PASS, Mode Chat">
+          <figcaption>The coach after reviewing the sample prompt "Analyze this data."</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section id="what">
+      <div class="wrap">
+        <h2>What it is</h2>
+        <p>Many people type a short request into an AI chat and hope for a good answer. The model then has to guess who the work is for, what to use, and what a good result looks like. Some people also paste in client files or other people's personal details without checking whether that is allowed.</p>
+        <p>The Prompt &amp; Mode Coach checks a prompt before it is sent. It does not run the prompt. It reviews it in five parts: a data check, the mode, a score, a rewrite, and follow-up questions.</p>
+      </div>
+    </section>
+
+    <section id="walkthrough">
+      <div class="wrap">
+        <h2>What happens when you enter a prompt</h2>
+        <p>Here is the sample prompt <b>"Analyze this data."</b>, with the note "I upload Sales_Q3.xlsx and want a regional review for the VP of Sales." Click <b>Coach my prompt</b> and the review appears in five parts.</p>
+
+        <h3>1. Data check</h3>
+        <p>The coach first looks for confidential, regulated, or personal data. This prompt passes. If it did not, the coach would stop here (see the example further down).</p>
+
+        <h3>2. Mode</h3>
+        <p>Next it decides where the work should happen. It asks four questions in order and stops at the first yes. This is a one-time task you may want to keep, so the answer is a regular Chat.</p>
+      </div>
+      <div class="wrap narrow">
+        <figure>
+          <img src="images/prompt-coach/mode.jpg" alt="Mode card: four questions Q1 to Q4, answered NO, NO, NO, YES, ending at Chat" loading="lazy">
+          <figcaption>Each question shows its answer, and the path ends at the chosen mode.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap">
+        <h3>3. Score</h3>
+        <p>The prompt is scored from 1 to 5 on six dimensions: Goal &amp; Task, Context &amp; Audience, Scope &amp; Constraints, Inputs &amp; Examples, Output Format, and Success Criteria &amp; Verification. "Analyze this data." gets 1 on every one, for 6 out of 30 (Weak).</p>
+      </div>
+      <div class="wrap narrow">
+        <figure>
+          <img src="images/prompt-coach/score-weak.jpg" alt="Score table: all six dimensions score 1 of 5, total 6 out of 30, Weak" loading="lazy">
+          <figcaption>Each score comes with a short reason.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap">
+        <h3>4. Rewrite and 5. Follow-up questions</h3>
+        <p>The coach then writes a stronger version of the prompt, with every missing piece left in [brackets] to fill in. It also lists the questions to answer next. Answer them, click <b>Revise &amp; re-score</b>, and the coach scores the new version.</p>
+      </div>
+      <div class="wrap wide">
+        <div class="fig-grid">
+          <figure>
+            <img src="images/prompt-coach/rewrite.jpg" alt="Rewritten prompt with sections Context, Task, Inputs, Rules, Output, Before you finish, and Source material, with gaps in brackets" loading="lazy">
+            <figcaption>The rewrite, ready to copy.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/prompt-coach/followups.jpg" alt="Five follow-up questions, each tagged with the dimension it improves" loading="lazy">
+            <figcaption>Follow-up questions, each tied to a weak dimension.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="strong">
+      <div class="wrap">
+        <h2>The same task, fully briefed</h2>
+        <p>Another sample asks for the same regional review, but says who it is for, which file and sheet to use, how to clean the data, what the output should look like, and how to check it.</p>
+        <pre class="prompt">## Context
+I'm a sales analyst preparing a one-page regional review for our VP of Sales,
+who will use it in Monday's planning meeting to decide where to focus Q4 effort.
+
+## Task
+Using the attached Sales_Q3.xlsx (Orders sheet), calculate Q3 2026 revenue
+(July 1–September 30) by region and month. Flag any month-over-month decline.
+
+## Data rules
+- Read column names from row 2 (row 1 is a merged title row).
+- Exclude orders with Status = "Cancelled".
+- Treat "NY" and "New York" as one region: New York.
+- If an Order ID appears more than once, keep one row.
+
+## Output
+1. Data check: rows before and after cleaning, and what changed.
+2. Table: Region | Jul | Aug | Sep | Q3 total | MoM flag
+3. Three VP bullets: biggest gain, biggest decline, one question to raise.
+
+## Before you finish
+Confirm the regional totals add up to the Q3 total, and list any assumptions.
+If the file doesn't match these rules, ask me instead of guessing.</pre>
+        <p style="margin-top: 18px;">This version scores 29 out of 30 (Strong). It only loses a point for not including an example of the output.</p>
+      </div>
+      <div class="wrap narrow">
+        <figure>
+          <img src="images/prompt-coach/score-strong.jpg" alt="Score table: five dimensions score 5 and Inputs &amp; Examples scores 4, total 29 out of 30, Strong" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="flag">
+      <div class="wrap">
+        <h2>When the data isn't safe</h2>
+        <p>A third sample asks for a performance improvement plan for a named employee, with an employee ID and a medical condition. The coach flags it and the mode becomes STOP: remove or anonymize the details, or use a tool and account your organization approved.</p>
+        <figure>
+          <img src="images/prompt-coach/flag.jpg" alt="Data check card: FLAG, the text contains personal identifiers, a named individual, and health information" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <ul class="includes">
+          <li><b>One HTML file</b>The whole app is a single page of HTML, CSS, and JavaScript, hosted on GitHub Pages.</li>
+          <li><b>Offline rules (default)</b>Rule-based coaching that runs in your browser. Nothing you type leaves your device.</li>
+          <li><b>AI mode (optional)</b>Paste your own Anthropic API key in Settings to get the review from Claude instead. The key stays in your browser.</li>
+          <li><b>Guide</b>A Guide tab explains the four mode questions, what counts as sensitive data, and the scoring rubric.</li>
+          <li><b>History</b>Past reviews are saved only in your browser and can be cleared in Settings.</li>
+          <li><b>Report</b>Each review can be downloaded as a Markdown file.</li>
+        </ul>
+        <div class="actions cta">
+          <a class="btn solid" href="/prompt-coach/">Go ahead, have fun with the Prompt Coach</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>Xixi (Cecilia) Lin</strong> &nbsp;© 2026
+    </div>
+  </footer>
+
+<script data-goatcounter="https://xixilin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
