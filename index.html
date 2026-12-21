@@ -395,6 +395,7 @@
         <li class="has-sub"><a href="#projects">Projects</a>
           <ul class="sub">
             <li><a href="nyc-dashboard.html">NYC Property Market Dashboard</a></li>
+            <li><a href="nyc-permits-311.html">NYC Construction Permits vs. 311 Complaints</a></li>
             <li><a href="walmart-sales.html">Walmart Retail Sales Analysis</a></li>
             <li><a href="condo-valuation.html">NYC Condominium Valuation</a></li>
             <li><a href="dental-database.html">BrightSmile Dental Database</a></li>
@@ -450,6 +451,14 @@
           <p class="meta" style="margin: 6px 0 0; font-size: 13px;">The live dashboard can take up to a minute to load the first time.</p>
         </div>
 
+        <div class="card card-link" id="proj-permits-311">
+          <h3><a class="title-link" href="nyc-permits-311.html">NYC Construction Permits vs. 311 Complaints <span class="arrow">&rarr;</span></a></h3>
+          <div class="meta">GCP · BigQuery · dbt · SQL · Looker Studio</div>
+          <div class="status"><span class="dot"></span>Project completed</div>
+          <p>A cloud data warehouse joining 271K DOB building permits with 255K construction and plumbing 311 complaints (2020 to 2026), to see which boroughs and permit types draw the most complaints. Group project for Data Warehousing at Baruch, which I led.</p>
+          <p><a href="nyc-permits-311.html">Read the write-up</a><a href="https://datastudio.google.com/reporting/701edf50-593d-4b95-94e7-2341f46554c4">Dashboard</a><a href="https://github.com/xixi0817/nyc_analytics/tree/main/models/group4">Code</a></p>
+        </div>
+
         <div class="card card-link" id="proj-walmart">
           <h3><a class="title-link" href="walmart-sales.html">Walmart Retail Sales Analysis <span class="arrow">&rarr;</span></a></h3>
           <div class="meta">R · Regression Modeling</div>
@@ -481,13 +490,6 @@
           <p>A web app that reviews a prompt before you run it. It flags sensitive data, recommends where the work should happen (Project, Chat, Temporary Chat, or not a chat task), scores the prompt on six dimensions, and rewrites it. Course project for AI for Business at Baruch.</p>
           <p><a href="prompt-coach.html">Read the write-up</a><a href="/prompt-coach/">Try it</a></p>
           <p class="meta" style="margin: 6px 0 0; font-size: 13px;">Works in your browser with no sign-up. An API key is optional.</p>
-        </div>
-
-        <div class="card" id="proj-upcoming">
-          <h3>NYC Construction Permits vs. 311 Complaints</h3>
-          <div class="meta">GCP · BigQuery · Cloud Functions · SQL · Python</div>
-          <div class="status upcoming"><span class="dot"></span>Upcoming project</div>
-          <p>A data warehouse linking 271K DOB building permits with 252K construction and plumbing 311 complaints (2020 to 2026), to see which boroughs and permit types draw the most complaints and where unpermitted work may be happening.</p>
         </div>
       </div>
     </section>
