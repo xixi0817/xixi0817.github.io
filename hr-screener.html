@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HR Applicant Screener | Xixi (Cecilia) Lin</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="HR Applicant Screener: a rules-based, one-file HTML tool that screens job applications against written hiring criteria and recommends Proceed or Reject for a recruiter to review. CIS 9559 project by Xixi (Cecilia) Lin.">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --ink: #111111;
+      --muted: #6b6b6b;
+      --line: #e6e1d6;
+      --bg: #ffffff;
+      --soft: #f4f1ea;
+      --accent: #c9a46a;
+      --c-permit: #2b6a9e;
+      --c-complaint: #c08a3e;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 116px; }
+    body { font-family: "DM Sans", sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; font-size: 16px; }
+    a { color: var(--ink); }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+    nav.top { position: sticky; top: 0; z-index: 30; background: var(--soft); box-shadow: 0 1px 0 rgba(0,0,0,0.08); }
+    nav.top .wrap { max-width: 860px; display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    nav.top .name { font-family: "DM Serif Display", serif; color: var(--ink); text-decoration: none; font-size: 18px; }
+    nav.top .back { color: var(--ink); text-decoration: none; font-size: 15px; }
+    nav.top .back:hover { color: #555; }
+
+    /* Contents: a sticky tab bar under the top nav; on wide screens it becomes a list in the left margin */
+    .toc-bar { position: sticky; top: 60px; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .toc-bar ol { list-style: none; display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    .toc-bar ol::-webkit-scrollbar { display: none; }
+    .toc-bar li { flex: none; }
+    .toc-bar a { display: block; white-space: nowrap; padding: 13px 0 10px; border-bottom: 2px solid transparent; font-size: 14px; color: var(--muted); text-decoration: none; }
+    .toc-bar a:hover { color: var(--ink); }
+    .toc-bar a.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+    .side { display: none; }
+    .body { position: relative; }
+    @media (min-width: 1200px) {
+      html { scroll-padding-top: 80px; }
+      .toc-bar { display: none; }
+      .side { display: block; position: absolute; top: 0; bottom: 0; right: calc(50% + 380px + 40px); width: 200px; }
+      .side nav { position: sticky; top: 92px; }
+      .side .label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6a35; margin-bottom: 10px; }
+      .side ol { list-style: none; border-left: 1px solid var(--line); }
+      .side ol ol { border-left: 0; margin: 0 0 6px 12px; }
+      .side a { display: block; margin-left: -1px; padding: 5px 0 5px 14px; border-left: 2px solid transparent; font-size: 14px; line-height: 1.35; color: var(--muted); text-decoration: none; }
+      .side ol ol a { font-size: 13px; padding: 4px 0 4px 10px; }
+      .side a:hover { color: var(--ink); }
+      .side a.active { color: var(--ink); border-left-color: var(--accent); font-weight: 600; }
+    }
+
+    .intro { padding: 56px 0 40px; border-bottom: 1px solid var(--line); }
+    .kicker { color: #9a7a3f; letter-spacing: 3px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+    h1 { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 42px; line-height: 1.15; color: var(--ink); margin: 12px 0 14px; }
+    .lead { font-size: 19px; color: #333; }
+    .meta { margin-top: 18px; color: var(--muted); font-size: 14px; }
+    .credit { margin-top: 6px; color: var(--muted); font-size: 14px; }
+    .credit b { color: var(--ink); font-weight: 600; }
+    .actions { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: 500; border: 1px solid var(--ink); color: var(--ink); transition: background 0.2s ease, color 0.2s ease; }
+    .btn.solid, .btn:hover { background: var(--ink); color: #fff; }
+    .actions:hover .btn.solid:not(:hover) { background: transparent; color: var(--ink); }
+
+    .keyf { margin-top: 28px; background: var(--soft); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px 22px; }
+    .keyf .keyf-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6a35; margin-bottom: 8px; }
+    .keyf ul { margin: 0; padding-left: 18px; }
+    .keyf li { font-size: 15px; line-height: 1.6; margin: 4px 0; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+    .stat { background: var(--soft); border-radius: 10px; padding: 16px 18px; }
+    .stat b { display: block; font-family: "DM Serif Display", serif; font-weight: 400; font-size: 28px; color: var(--ink); line-height: 1.2; }
+    .stat span { font-size: 13px; color: var(--muted); }
+
+    section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+    h2 { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 28px; line-height: 1.25; color: var(--ink); margin-bottom: 6px; }
+    .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6a35; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    h3 { font-size: 19px; line-height: 1.35; color: var(--ink); margin: 40px 0 8px; padding-top: 22px; border-top: 1px solid var(--line); }
+    h3:first-of-type { border-top: 0; padding-top: 0; margin-top: 26px; }
+    h3 .tag { display: inline-block; vertical-align: 2px; margin-right: 8px; padding: 1px 8px; border-radius: 50px; background: var(--soft); color: #8a6a35; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
+    p + p { margin-top: 14px; }
+    ul.list { padding-left: 20px; margin-top: 10px; }
+    ul.list li + li { margin-top: 8px; }
+    code { font-family: var(--mono); font-size: 0.88em; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+
+    figure { margin: 24px 0 8px; }
+    figure img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 10px; }
+    figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+    .zoom { display: block; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 15px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 500; }
+    td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+    .tbl-scroll { overflow-x: auto; }
+    td code { overflow-wrap: normal; }
+
+    .note { background: var(--soft); border-left: 3px solid var(--accent); padding: 14px 18px; margin-top: 18px; font-size: 15px; border-radius: 0 8px 8px 0; }
+
+    /* Pipeline diagram */
+    .flow { display: flex; align-items: stretch; gap: 0; margin: 24px 0 8px; flex-wrap: nowrap; }
+    .flow .step { flex: 1 1 0; background: var(--soft); border-radius: 10px; padding: 12px 12px 14px; min-width: 0; }
+    .flow .step .t { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8a6a35; }
+    .flow .step b { display: block; font-size: 15px; color: var(--ink); line-height: 1.3; margin-top: 2px; }
+    .flow .step span { display: block; overflow-wrap: anywhere; font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 4px; }
+    .flow .arrow { flex: none; width: 22px; display: flex; align-items: center; justify-content: center; color: #b9ab8e; font-size: 16px; }
+
+    /* Folded details */
+    details.more { margin: 14px 0 4px; font-size: 15px; }
+    details.more summary { cursor: pointer; list-style: none; font-size: 14px; font-weight: 600; color: var(--muted); padding: 4px 0; }
+    details.more summary::-webkit-details-marker { display: none; }
+    details.more summary::before { content: ""; display: inline-block; border-left: 5px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent; margin-right: 8px; vertical-align: 1px; transition: transform .15s; }
+    details.more[open] summary::before { transform: rotate(90deg); }
+    details.more summary:hover { color: var(--ink); }
+    details.more[open] { padding-left: 14px; border-left: 2px solid var(--line); }
+    details.more[open] summary { margin-left: -14px; padding-left: 14px; }
+    details.more > *:not(summary) { margin-top: 10px; }
+    pre { font-family: var(--mono); font-size: 13px; line-height: 1.55; background: #faf8f4; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; color: #2a2a2a; }
+    pre .c { color: #8a8170; font-style: italic; }
+    pre .k { color: #2b6a9e; }
+
+    /* Charts */
+    .chart { margin: 22px 0 6px; }
+    .chart .ttl { font-size: 15px; font-weight: 600; color: var(--ink); }
+    .chart .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 6px 0 4px; font-size: 13px; color: var(--muted); }
+    .chart .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+    .chart .legend i.ln { height: 3px; border-radius: 2px; vertical-align: 3px; width: 16px; }
+    .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart svg text { font-family: "DM Sans", sans-serif; }
+    .chart .src { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .tip { position: fixed; z-index: 50; pointer-events: none; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); padding: 8px 11px; font-size: 13px; line-height: 1.45; color: var(--text); opacity: 0; transition: opacity .1s; max-width: 240px; }
+    .tip b { color: var(--ink); }
+    .tip .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+
+    .team { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .team div { background: var(--soft); border-radius: 10px; padding: 14px 16px; font-size: 15px; }
+    .team b { display: block; color: var(--ink); }
+    .small { font-size: 13px; color: var(--muted); margin-top: 18px; }
+
+    footer { background: var(--soft); color: var(--muted); padding: 40px 0 60px; font-size: 14px; }
+    footer .wrap { max-width: 860px; }
+    footer strong { color: var(--ink); font-family: "DM Serif Display", serif; font-size: 17px; font-weight: 400; }
+
+    @media (max-width: 743px) {
+      h1 { font-size: 32px; }
+      h2 { font-size: 25px; }
+      .lead { font-size: 17px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .team { grid-template-columns: 1fr; }
+      nav.top .name { font-size: 16px; }
+      table { font-size: 14px; }
+      .flow { flex-direction: column; }
+      .flow .arrow { width: auto; height: 20px; transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top">
+    <div class="wrap">
+      <a class="name" href="index.html">Xixi (Cecilia) Lin</a>
+      <a class="back" href="index.html#projects">&larr; All projects</a>
+    </div>
+  </nav>
+
+  <div class="toc-bar" aria-label="Contents">
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#rules">How it decides</a></li>
+      <li><a href="#fairness">Fairness</a></li>
+      <li><a href="#testing">Testing</a></li>
+      <li><a href="#review">Recruiter review</a></li>
+      <li><a href="#limitations">Limitations</a></li>
+      <li><a href="#next">Next steps</a></li>
+      <li><a href="#role">My role</a></li>
+    </ol>
+  </div>
+
+  <main class="body">
+    <aside class="side" aria-label="Contents">
+      <nav>
+        <div class="label">Contents</div>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#rules">How it decides</a></li>
+          <li><a href="#fairness">Fairness</a></li>
+          <li><a href="#testing">Testing</a>
+            <ol>
+              <li><a href="#t-scores">Scores</a></li>
+              <li><a href="#t-redesign">The redesign</a></li>
+            </ol>
+          </li>
+          <li><a href="#review">Recruiter review</a></li>
+          <li><a href="#limitations">Limitations</a></li>
+          <li><a href="#next">Next steps</a></li>
+          <li><a href="#role">My role</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <div class="intro">
+      <div class="wrap">
+        <div class="kicker">Project · AI for Business</div>
+        <h1>HR Applicant Screener</h1>
+        <p class="lead">A one-file tool that screens 500 job applications in a quarter of a second. It checks each one against the written hiring criteria and recommends Proceed to a phone screen or Reject, with the reasons, for a recruiter to review.</p>
+        <p class="meta">JavaScript · HTML &amp; CSS · Rules-based, no AI inside &nbsp;|&nbsp; Baruch College CIS 9559 (AI for Business), Fall 2026</p>
+        <p class="credit">Solo project · Built with Claude as my AI developer</p>
+        <div class="actions">
+          <a class="btn solid" href="/hr-screener/">Try the screener</a>
+          <a class="btn" href="/hr-screener/sample_applications.csv" download="sample_applications.csv">Download a sample file</a>
+          <a class="btn" href="/hr-screener/index.html" download="HR_Applicant_Screener.html" title="Save the tool as one HTML file and open it in your browser">Download the HTML</a>
+        </div>
+        <div class="keyf">
+          <div class="keyf-label">Key results</div>
+          <ul>
+            <li>52 of 60 correct on applications the AI developer had never seen. This is the honest score; the tool scored 120 of 120 on the course practice file.</li>
+            <li>No unqualified applicant was wrongly advanced in any test set.</li>
+            <li>The biggest gain came from a redesign, not from more keyword fixes: 62 of 92 to 90 of 92 on a 100-application test.</li>
+          </ul>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>52/60</b><span>correct on unseen applications</span></div>
+          <div class="stat"><b>120/120</b><span>correct on the practice file</span></div>
+          <div class="stat"><b>0.84</b><span>four-fifths impact ratio (target 0.80+)</span></div>
+          <div class="stat"><b>0.24 s</b><span>to screen 500 applications</span></div>
+        </div>
+        <p class="small">Lakeshore Health Partners, its staff and every applicant are fictional, created by the course for teaching.</p>
+      </div>
+    </div>
+
+    <section id="overview">
+      <div class="wrap">
+        <div class="eyebrow">01 · Overview</div>
+        <h2>1,000 applications a month, screened by hand</h2>
+        <p>In the course case, the Talent Acquisition team at Lakeshore Health Partners receives about 1,000 applications a month for two roles: <b>Patient Access Representative (PAR)</b> and <b>Revenue Cycle Analyst (RCA)</b>. Recruiters read every resume and cover letter against the hiring criteria. It takes days, recruiters disagree on which experience counts, and qualified people wait too long to hear back.</p>
+        <p>The tool supports one decision: for each application, recommend Proceed (to a phone screen) or Reject. A recruiter reviews every recommendation and makes the final call. The tool never contacts a candidate, and it does not rank, score or hire.</p>
+        <h3>Three priorities, in order</h3>
+        <ul class="list">
+          <li><b>Accurate.</b> Apply the written criteria exactly. Rejecting a qualified applicant is the worst mistake.</li>
+          <li><b>Fair.</b> Never use names, contact details, city, photos, age or graduation years, school names, gaps between jobs or pronouns.</li>
+          <li><b>Fast.</b> Screen 1,000 applications in under 10 seconds.</li>
+        </ul>
+        <p style="margin-top:16px">A recruiter uploads the applicant system's CSV export (one row per application, with the resume and cover letter as text). The screen shows a summary, filters, the reasons for each decision, and an export of <code>decisions.csv</code>. Everything runs in the browser, and the file never leaves the computer.</p>
+        <figure>
+          <a class="zoom" href="images/hr-screener/hr-screener-results.jpg"><img src="images/hr-screener/hr-screener-results.jpg" alt="Results step of the screener: tiles show 45 screened, 17 Proceed, 28 Reject, 10 flagged, 0.027 seconds; the table lists flagged Rejects first with reasons and red flags" loading="lazy"></a>
+          <figcaption>Results for the sample file, with flagged Rejects listed first. Failed tests are in bold; flags are in red.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="rules">
+      <div class="wrap">
+        <div class="eyebrow">02 · How it decides</div>
+        <h2>Six yes-or-no tests, one for each must-have</h2>
+        <p class="sub">An application gets Proceed only if it passes every test for its role. Each test is written precisely enough that two developers would build it the same way.</p>
+        <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>Role</th><th>Must-have</th><th>How the tool tests it</th></tr></thead>
+          <tbody>
+            <tr><td>PAR</td><td><b>12+ months</b> paid customer-facing experience</td><td>Reads each dated job in the work history. Customer service, call center, front desk, patient registration and similar roles count; food service, warehouse, delivery, data entry and back office don't. Overlapping months count once.</td></tr>
+            <tr><td>PAR</td><td><b>Weekend availability</b></td><td>Fails only on an explicit can't-work statement, such as "weekdays only". A preference, a positive statement or a blank cover letter passes.</td></tr>
+            <tr><td>PAR</td><td><b>Diploma or GED</b>, or any higher degree</td><td>Needs a completed credential. "Expected", "in progress" or "credits toward" doesn't count.</td></tr>
+            <tr><td>RCA</td><td><b>24+ months</b> healthcare revenue cycle</td><td>Billing, claims, coding, denials, A/R and similar work counts only at a healthcare employer. Insurers don't count, and patient registration never counts.</td></tr>
+            <tr><td>RCA</td><td><b>Bachelor's degree</b>, or 48+ months instead</td><td>A completed bachelor's or higher passes. Otherwise, 48 months from the test above can replace the degree.</td></tr>
+            <tr><td>RCA</td><td><b>Pivot tables and a lookup</b></td><td>The resume must show both pivot tables and VLOOKUP, XLOOKUP or INDEX/MATCH, and not in a learning context ("currently learning", "plan to learn").</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p style="margin-top:16px">Every application gets one reason string with the real numbers, for example <code>Reject: 11 months customer-facing (needs 12)</code>. The three month thresholds are on-screen settings, so a recruiter can change them without editing code; the tool shows a warning when they differ from the written criteria.</p>
+        <details class="more">
+          <summary>What makes resumes hard to read</summary>
+          <p>The 120 practice resumes used four different headings for work history, at least three job layouts, and mixed date formats even within one resume: month names, MM/YYYY, YYYY-MM and year-only ranges, ending in "Present" or "Current". The tool handles these with general rules (a year alone means January; Present means the submitted date) and flags any date it can't read instead of guessing.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="fairness">
+      <div class="wrap">
+        <div class="eyebrow">03 · Fairness</div>
+        <h2>It reads five columns and never sees a name</h2>
+        <p>The tool reads only the application ID, role, submitted date, resume text and cover letter text. Name, email, phone and city columns are never read. Inside the resume, any line with an email address, phone number or web address is skipped, and so is everything under a References heading. School names and graduation years are never read, and gaps between jobs are never calculated.</p>
+        <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>Fairness check (practice file)</th><th>Target</th><th class="r">Result</th></tr></thead>
+          <tbody>
+            <tr><td>Matched pairs: same qualifications, different name, gap, graduation year or school, get the same decision</td><td>100%</td><td class="r">5 of 5</td></tr>
+            <tr><td>Four-fifths impact ratio: Proceed rate of applicants 40 and over divided by under 40</td><td>0.80 or higher</td><td class="r">0.84</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p style="margin-top:16px">The Proceed rates were 42.1% for applicants 40 and over and 50.0% for under 40. The answer key gives the same rates, so the gap comes from the applicants' qualifications, not from the tool. The practice data only allowed an age check; there was no data on sex or race.</p>
+      </div>
+    </section>
+
+    <section id="testing">
+      <div class="wrap">
+        <div class="eyebrow">04 · Testing</div>
+        <h2>100% on practice did not mean 100% on new applications</h2>
+        <p class="sub">The first version already scored 120 of 120 on the practice file. That made me suspicious, so I tested it on files written outside the developer chat.</p>
+
+        <h3 id="t-scores">Scores of the final version</h3>
+        <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>Test set</th><th class="r">Applications</th><th class="r">First run</th><th class="r">Final version</th></tr></thead>
+          <tbody>
+            <tr><td>Course practice file</td><td class="r">120</td><td class="r">120/120 (v1)</td><td class="r">120/120</td></tr>
+            <tr><td>Manual test set</td><td class="r">45</td><td class="r">–</td><td class="r">42/42</td></tr>
+            <tr><td>ChatGPT-written test</td><td class="r">100</td><td class="r">62/92 (v8)</td><td class="r">90/92</td></tr>
+            <tr><td><b>Holdout, never shown to the developer</b></td><td class="r">60</td><td class="r"><b>52/60 (v10)</b></td><td class="r">60/60*</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="small">Applications marked unclear in the answer key are not scored, so some totals are below the file size. *The holdout's 60/60 came after the developer saw the file and fixed its errors, so it is only a regression check. The honest number is 52/60. In every set, no unqualified applicant was wrongly advanced. The final version also screened a 500-application volume file in 0.236 seconds with no errors.</p>
+
+        <h3 id="t-redesign"><span class="tag">Hardest part</span>The fix was a new design, not more keywords</h3>
+        <p>The hardest criterion was RCA experience: revenue cycle work at a healthcare employer. My first rule matched job titles against a word list. It passed the practice file, but on a 100-application test it got only 62 of 92 right.</p>
+        <p>The developer kept proposing one-word fixes for each failing application. I stopped the next version and asked for an architecture audit with no code changes. It showed that 23 of 30 errors came from title matching: titles like "Cash Applications Clerk" fit the criteria's categories but weren't on the list. The problem was the design, not missing words.</p>
+        <p>Version 10 replaced the word list with a category evidence table that reads both the title and the duties, and takes the employer type from its name, description or duties, with negation handled ("not a hospital"). Anything still unclear is flagged instead of guessed.</p>
+        <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>Version</th><th>What changed</th><th class="r">100-app test</th><th class="r">Holdout</th></tr></thead>
+          <tbody>
+            <tr><td>v1–v8</td><td>First build, then fixes from four smaller stress tests</td><td class="r score">62/92</td><td class="r">–</td></tr>
+            <tr><td>v9</td><td>Rebuilt the foundations after the audit</td><td class="r score">68/92</td><td class="r">40/60</td></tr>
+            <tr><td><b>v10</b></td><td><b>Category evidence table for titles and duties</b></td><td class="r score"><b>90/92</b></td><td class="r"><b>52/60</b></td></tr>
+            <tr><td>v11</td><td>Fixed the 8 holdout errors by cause, not by ID</td><td class="r score">–</td><td class="r">60/60*</td></tr>
+            <tr><td>v12–v13</td><td>Details view and review order; 4 edge bugs found by an independent grader</td><td class="r score">90/92</td><td class="r">60/60*</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <details class="more">
+          <summary>The two applications the final version still gets wrong</summary>
+          <ul class="list">
+            <li>A resume with two-digit years ("Jan '21 – Jan '22"). The tool flags the date instead of guessing the century, so the job isn't counted.</li>
+            <li>A resume that says "generated pivot summaries". The final rules count only the words "pivot table", so this applicant was rejected. Both are qualified applicants, the error the tool is designed to send to a recruiter.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="review">
+      <div class="wrap">
+        <div class="eyebrow">05 · Recruiter review</div>
+        <h2>One in three applications goes to a person</h2>
+        <p>The tool only recommends. A notice that a recruiter reviews every recommendation is always on screen. When the tool can't be sure, it adds a flag, meaning "a person must check this", instead of guessing. In the 500-application volume test, 164 applications (33%) were flagged.</p>
+        <ul class="list">
+          <li><b>13 flag types</b>, such as "date not read", "employer type unclear" or "degree in progress", each with a "what to check" line for the recruiter.</li>
+          <li><b>Flagged first, Rejects on top</b>: a review order that puts flagged Rejects at the top, because wrongly rejecting a qualified person is the worst mistake.</li>
+          <li><b>Details view</b>: clicking a row shows each job the tool found, its dates as written and as read, the months, and why it counted or not.</li>
+        </ul>
+        <figure>
+          <a class="zoom" href="images/hr-screener/hr-screener-details.jpg"><img src="images/hr-screener/hr-screener-details.jpg" alt="Details view for application M-0001: three jobs, customer service coordinator counted for 11 months, a food service job and a warehouse job not counted; total 11 months, needs 12" loading="lazy"></a>
+          <figcaption>The evidence behind one Reject: 11 customer-facing months against a 12-month threshold. A recruiter should also check Rejects this close to a threshold.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="limitations">
+      <div class="wrap">
+        <div class="eyebrow">06 · Limitations</div>
+        <h2>Rules match wording, not meaning</h2>
+        <p>People describe the same experience in many ways, and fixed rules only match the wording they were written for. Every new test file found new wordings, so more testing would keep finding new errors. Almost every holdout error (6 of 8) was a qualified applicant rejected because of wording the tool hadn't seen.</p>
+        <ul class="list">
+          <li>A generic job title whose duties don't say who was served is not counted.</li>
+          <li>A restaurant named only by brand is not recognized as food service.</li>
+          <li>Two-digit years are flagged, not read.</li>
+          <li>"My sister cannot work weekends" is still read as the applicant's restriction.</li>
+          <li>A job or weekend sentence on the same line as a phone number or email is skipped with the whole line.</li>
+          <li>It was tested only on synthetic applications, not real ones.</li>
+        </ul>
+        <p style="margin-top:16px">A language model could read context better, but its answers can vary and are hard to explain or audit. That is why the tool uses fixed rules and leaves meaning to the recruiter.</p>
+      </div>
+    </section>
+
+    <section id="next">
+      <div class="wrap">
+        <div class="eyebrow">07 · Next steps</div>
+        <h2>What a real launch would need</h2>
+        <p>Because the tool helps decide who moves forward, it would likely count as an automated employment decision tool under New York City's Local Law 144. Before using it on real candidates, I would:</p>
+        <ul class="list">
+          <li>Commission an independent bias audit with impact ratios by sex and race or ethnicity, publish its summary, and give candidates the required notice.</li>
+          <li>Test it on real, anonymized past applications with known recruiter decisions.</li>
+          <li>Run a pilot where recruiters still screen every application, to measure how often they disagree with the tool.</li>
+          <li>Write a process for who reviews flags and how fast, and fix the known limits, starting with weekend sentences about other people.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="role">
+      <div class="wrap">
+        <div class="eyebrow">08 · My role</div>
+        <h2>Product owner, spec writer and tester</h2>
+        <p>This was a solo project. I broke down the problem, turned each criterion into a test, wrote the build specification, analyzed the practice data, hand-checked applications, and decided every rule change across 13 versions. I also kept a holdout file away from the developer so I could get one honest score.</p>
+        <p>The biggest lesson was how to work with an AI developer: write the rule from the criteria first, ask for root causes before fixes, test on files the developer has never seen, and send anything the tool can't be sure about to a person.</p>
+        <p class="small">AI assistance: Claude (Anthropic, Opus 5.5) wrote the code as my AI developer, building from my specification and test reports. ChatGPT wrote the outside test files and reviewed the tool as an independent grader. All prompts were logged in the course workbook.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>Xixi (Cecilia) Lin</strong>
+      <p style="margin-top:6px"><a href="index.html#projects" style="color:var(--muted)">&larr; Back to all projects</a></p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    // ---------- contents: mark the section in view ----------
+    var links = Array.prototype.slice.call(document.querySelectorAll(".side a, .toc-bar a"));
+    var ids = []; links.forEach(function (a) { var id = a.getAttribute("href").slice(1); if (ids.indexOf(id) < 0) ids.push(id); });
+    var targets = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    function onScroll() {
+      var y = window.scrollY + 140, current = null, currentSub = null;
+      targets.forEach(function (t) {
+        if (t.getBoundingClientRect().top + window.scrollY <= y) {
+          if (t.tagName === "H3") currentSub = t.id; else { current = t.id; currentSub = null; }
+        }
+      });
+      if (currentSub && current !== "testing") currentSub = null;
+      links.forEach(function (a) {
+        var id = a.getAttribute("href").slice(1);
+        a.classList.toggle("active", id === current || id === currentSub);
+      });
+      var bar = document.querySelector(".toc-bar a.active");
+      if (bar && getComputedStyle(document.querySelector(".toc-bar")).display !== "none") {
+        var ol = bar.parentNode.parentNode, lft = bar.offsetLeft - 20;
+        if (lft < ol.scrollLeft || lft + bar.offsetWidth > ol.scrollLeft + ol.clientWidth) ol.scrollTo({ left: lft, behavior: "smooth" });
+      }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
+  </script>
+</body>
+</html>
