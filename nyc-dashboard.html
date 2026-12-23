@@ -20,19 +20,43 @@
       --accent: #c9a46a;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 116px; }
     body { font-family: "DM Sans", sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; font-size: 16px; }
     a { color: var(--ink); }
     .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-    .wide { max-width: 960px; }
 
-    nav { position: sticky; top: 0; z-index: 10; background: var(--soft); box-shadow: 0 1px 0 rgba(0,0,0,0.08); }
-    nav .wrap { max-width: 860px; display: flex; justify-content: space-between; align-items: center; height: 60px; }
-    nav .name { font-family: "DM Serif Display", serif; color: var(--ink); text-decoration: none; font-size: 18px; }
-    nav .back { color: var(--ink); text-decoration: none; font-size: 15px; }
-    nav .back:hover { color: #555; }
+    nav.top { position: sticky; top: 0; z-index: 30; background: var(--soft); box-shadow: 0 1px 0 rgba(0,0,0,0.08); }
+    nav.top .wrap { max-width: 860px; display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    nav.top .name { font-family: "DM Serif Display", serif; color: var(--ink); text-decoration: none; font-size: 18px; }
+    nav.top .back { color: var(--ink); text-decoration: none; font-size: 15px; }
+    nav.top .back:hover { color: #555; }
 
-    .intro { padding: 64px 0 40px; border-bottom: 1px solid var(--line); }
+    /* Contents: a sticky tab bar under the top nav; on wide screens it becomes a list in the left margin */
+    .toc-bar { position: sticky; top: 60px; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .toc-bar ol { list-style: none; display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    .toc-bar ol::-webkit-scrollbar { display: none; }
+    .toc-bar li { flex: none; }
+    .toc-bar a { display: block; white-space: nowrap; padding: 13px 0 10px; border-bottom: 2px solid transparent; font-size: 14px; color: var(--muted); text-decoration: none; }
+    .toc-bar a:hover { color: var(--ink); }
+    .toc-bar a.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+    .side { display: none; }
+    .body { position: relative; }
+    @media (min-width: 1200px) {
+      html { scroll-padding-top: 80px; }
+      .toc-bar { display: none; }
+      .side { display: block; position: absolute; top: 0; bottom: 0; right: calc(50% + 380px + 40px); width: 200px; }
+      .side nav { position: sticky; top: 92px; }
+      .side .label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6a35; margin-bottom: 10px; }
+      .side ol { list-style: none; border-left: 1px solid var(--line); }
+      .side ol ol { border-left: 0; margin: 0 0 6px 12px; }
+      .side a { display: block; margin-left: -1px; padding: 5px 0 5px 14px; border-left: 2px solid transparent; font-size: 14px; line-height: 1.35; color: var(--muted); text-decoration: none; }
+      .side ol ol a { font-size: 13px; padding: 4px 0 4px 10px; }
+      .side a:hover { color: var(--ink); }
+      .side a.active { color: var(--ink); border-left-color: var(--accent); font-weight: 600; }
+    }
+
+    .intro { padding: 56px 0 40px; border-bottom: 1px solid var(--line); }
     .kicker { color: #9a7a3f; letter-spacing: 3px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
     h1 { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 42px; line-height: 1.15; color: var(--ink); margin: 12px 0 14px; }
     .lead { font-size: 19px; color: #333; }
@@ -42,65 +66,119 @@
     .btn.solid, .btn:hover { background: var(--ink); color: #fff; }
     .actions:hover .btn.solid:not(:hover) { background: transparent; color: var(--ink); }
 
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 36px; }
+    .keyf { margin-top: 28px; background: var(--soft); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px 22px; }
+    .keyf .keyf-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6a35; margin-bottom: 8px; }
+    .keyf ul { margin: 0; padding-left: 18px; }
+    .keyf li { font-size: 15px; line-height: 1.6; margin: 4px 0; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
     .stat { background: var(--soft); border-radius: 10px; padding: 16px 18px; }
     .stat b { display: block; font-family: "DM Serif Display", serif; font-weight: 400; font-size: 28px; color: var(--ink); line-height: 1.2; }
     .stat span { font-size: 13px; color: var(--muted); }
 
     section { padding: 48px 0; border-bottom: 1px solid var(--line); }
-    h2 { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 28px; color: var(--ink); margin-bottom: 18px; }
-    h3 { font-size: 17px; color: var(--ink); margin: 26px 0 8px; }
-    p + p { margin-top: 14px; }
-    ul { padding-left: 20px; margin-top: 10px; }
-    li + li { margin-top: 8px; }
+    h2 { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 28px; line-height: 1.25; color: var(--ink); margin-bottom: 6px; }
+    .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6a35; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    h2 + p, h2 + ul, h2 + table, h2 + .tbl-scroll { margin-top: 14px; }
+    h3 { font-size: 19px; line-height: 1.35; color: var(--ink); margin: 40px 0 8px; padding-top: 22px; border-top: 1px solid var(--line); }
+    h3:first-of-type { border-top: 0; padding-top: 0; margin-top: 26px; }
+    h3 .tag { display: inline-block; vertical-align: 2px; margin-right: 8px; padding: 1px 8px; border-radius: 50px; background: var(--soft); color: #8a6a35; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
+    p + p, table + p, .tbl-scroll + p, figure + p { margin-top: 14px; }
+    ul.list { padding-left: 20px; margin-top: 10px; }
+    ul.list li + li { margin-top: 8px; }
     .num { font-weight: 600; color: var(--ink); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
 
-    figure { margin: 28px 0 8px; }
-    figure img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 36px rgba(0,0,0,0.07); }
+    figure { margin: 24px 0 8px; }
+    figure img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 10px; }
+    figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+    .zoom { display: block; }
     .fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .fig-grid figure { margin-bottom: 0; }
-    .includes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; padding-left: 0; list-style: none; }
-    .includes li { margin: 0; padding-left: 14px; border-left: 2px solid var(--line); }
-    .includes b { display: block; color: var(--ink); font-weight: 600; }
-    figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
 
     table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 15px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { font-size: 13px; color: var(--muted); font-weight: 500; }
-    td.r { text-align: right; font-variant-numeric: tabular-nums; }
-    th.r { text-align: right; }
+    td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+    .tbl-scroll { overflow-x: auto; }
 
-    .note { background: var(--soft); border-left: 3px solid var(--accent); padding: 14px 18px; margin-top: 18px; font-size: 15px; }
-    .todo { background: #fff6e0; border: 1px dashed #d9b36b; padding: 14px 18px; border-radius: 8px; font-size: 15px; }
+    .note { background: var(--soft); border-left: 3px solid var(--accent); padding: 14px 18px; margin-top: 18px; font-size: 15px; border-radius: 0 8px 8px 0; }
+
+    /* Folded details */
+    details.more { margin: 14px 0 4px; font-size: 15px; }
+    details.more summary { cursor: pointer; list-style: none; font-size: 14px; font-weight: 600; color: var(--muted); padding: 4px 0; }
+    details.more summary::-webkit-details-marker { display: none; }
+    details.more summary::before { content: ""; display: inline-block; border-left: 5px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent; margin-right: 8px; vertical-align: 1px; transition: transform .15s; }
+    details.more[open] summary::before { transform: rotate(90deg); }
+    details.more summary:hover { color: var(--ink); }
+    details.more[open] { padding-left: 14px; border-left: 2px solid var(--line); }
+    details.more[open] summary { margin-left: -14px; padding-left: 14px; }
+    details.more > *:not(summary) { margin-top: 10px; }
 
     footer { background: var(--soft); color: var(--muted); padding: 40px 0 60px; font-size: 14px; }
     footer .wrap { max-width: 860px; }
     footer strong { color: var(--ink); font-family: "DM Serif Display", serif; font-size: 17px; font-weight: 400; }
+    .includes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; padding-left: 0; list-style: none; margin-top: 18px; }
+    .includes li { margin: 0; padding-left: 14px; border-left: 2px solid var(--line); }
+    .includes b { display: block; color: var(--ink); font-weight: 600; }
 
     @media (max-width: 743px) {
       h1 { font-size: 32px; }
+      h2 { font-size: 25px; }
       .lead { font-size: 17px; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .fig-grid, .includes { grid-template-columns: 1fr; }
-      nav .name { font-size: 16px; }
+      nav.top .name { font-size: 16px; }
       table { font-size: 14px; }
     }
-    .keyf { margin-top: 28px; background: var(--soft); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px 22px; }
-    .keyf .keyf-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6a35; margin-bottom: 8px; }
-    .keyf ul { margin: 0; padding-left: 18px; }
-    .keyf li { font-size: 15px; line-height: 1.6; margin: 4px 0; }
   </style>
 </head>
 <body>
 
-  <nav>
+  <nav class="top">
     <div class="wrap">
       <a class="name" href="index.html">Xixi (Cecilia) Lin</a>
       <a class="back" href="index.html#projects">&larr; All projects</a>
     </div>
   </nav>
 
-  <main>
+  <div class="toc-bar" aria-label="Contents">
+    <ol>
+      <li><a href="#question">Question</a></li>
+      <li><a href="#includes">Dashboard</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#build">Build</a></li>
+      <li><a href="#findings">Findings</a></li>
+      <li><a href="#recs">Recommendations</a></li>
+      <li><a href="#limits">Limitations</a></li>
+      <li><a href="#role">My role</a></li>
+    </ol>
+  </div>
+
+  <main class="body">
+    <aside class="side" aria-label="Contents">
+      <nav>
+        <div class="label">Contents</div>
+        <ol>
+          <li><a href="#question">The question</a></li>
+          <li><a href="#includes">What the dashboard shows</a></li>
+          <li><a href="#data">Data</a></li>
+          <li><a href="#build">How it was built</a></li>
+          <li><a href="#findings">Findings</a>
+            <ol>
+              <li><a href="#f-prices">Price growth by borough</a></li>
+              <li><a href="#f-factors">Neighborhood factors</a></li>
+              <li><a href="#f-season">Seasonal pattern</a></li>
+            </ol>
+          </li>
+          <li><a href="#recs">Recommendations</a></li>
+          <li><a href="#limits">Limitations</a></li>
+          <li><a href="#role">My role</a></li>
+        </ol>
+      </nav>
+    </aside>
+
     <div class="intro">
       <div class="wrap">
         <div class="kicker">Project · Data Visualization</div>
@@ -126,10 +204,8 @@
           <div class="stat"><b>13</b><span>years, 2013 to 2025</span></div>
           <div class="stat"><b>4</b><span>neighborhood factors</span></div>
         </div>
-      </div>
-      <div class="wrap wide">
         <figure>
-          <img src="images/overview.jpg" alt="Top of the NYC Property Market Dashboard with KPI cards, filters, and a ZIP code price map">
+          <a class="zoom" href="images/overview.jpg"><img src="images/overview.jpg" alt="Top of the NYC Property Market Dashboard with KPI cards, filters, and a ZIP code price map"></a>
           <figcaption>The top of the dashboard: summary cards, the year and borough filters, and the price map.</figcaption>
         </figure>
       </div>
@@ -137,7 +213,8 @@
 
     <section id="question">
       <div class="wrap">
-        <h2>The question</h2>
+        <div class="eyebrow">01 · The question</div>
+        <h2>Four neighborhood factors, thirteen years of sales</h2>
         <p>Property prices in New York change a lot from one neighborhood to the next. We wanted to see which neighborhood factors move together with sale prices, and how prices changed in each borough over thirteen years.</p>
         <p>We looked at four factors: median household income, school quality, crime, and distance to the nearest subway station. The dashboard lets users filter by year range, borough, property type, and crime type, and every chart updates together.</p>
       </div>
@@ -145,7 +222,8 @@
 
     <section id="includes">
       <div class="wrap">
-        <h2>What the dashboard includes</h2>
+        <div class="eyebrow">02 · What the dashboard shows</div>
+        <h2>One set of filters updates every chart</h2>
         <ul class="includes">
           <li><b>Summary cards</b>Total transactions, median price, price change over the selected years, and the most expensive borough.</li>
           <li><b>ZIP code price map</b>Hover any ZIP to see its median price, school score, nearest subway station, and arrests.</li>
@@ -159,7 +237,9 @@
 
     <section id="data">
       <div class="wrap">
-        <h2>Data</h2>
+        <div class="eyebrow">03 · Data</div>
+        <h2>498,000 sales joined with four ZIP-level factors</h2>
+        <div class="tbl-scroll">
         <table>
           <thead><tr><th>Dataset</th><th>What it covers</th><th>Source</th><th class="r">Size</th></tr></thead>
           <tbody>
@@ -170,38 +250,48 @@
             <tr><td>Subway</td><td>Station locations</td><td>MTA</td><td class="r">496 stations</td></tr>
           </tbody>
         </table>
-        <h3>Cleaning</h3>
-        <ul>
-          <li>Combined 65 yearly borough sales files from the NYC Department of Finance (2013 to 2025, about 1.1 million rows) with a second sales dataset.</li>
-          <li>Removed sales under $10,000, which are usually transfers between family members or other non-market deals, and sales over $500 million.</li>
-          <li>Removed non-residential sales, whole-building sales with more than 10 units, and hotel and commercial condo sales.</li>
-          <li>Removed duplicate records, which left about 498,000 residential sales.</li>
-          <li>Standardized all ZIP codes to five digits, then joined the sales with ZIP-level household income, school rankings, NYPD arrest and CompStat crime data, and MTA subway stations.</li>
-          <li>Kept only ZIP codes with at least 10 sales, so a few unusual sales could not drive a ZIP's median.</li>
-          <li>Turned school rankings into a score (101 minus the average rank in the ZIP), so a higher number means better schools.</li>
-        </ul>
+        </div>
+        <details class="more">
+          <summary>How the data was cleaned</summary>
+          <ul class="list">
+            <li>Combined 65 yearly borough sales files from the NYC Department of Finance (2013 to 2025, about 1.1 million rows) with a second sales dataset.</li>
+            <li>Removed sales under $10,000, which are usually transfers between family members or other non-market deals, and sales over $500 million.</li>
+            <li>Removed non-residential sales, whole-building sales with more than 10 units, and hotel and commercial condo sales.</li>
+            <li>Removed duplicate records, which left about 498,000 residential sales.</li>
+            <li>Standardized all ZIP codes to five digits, then joined the sales with ZIP-level household income, school rankings, NYPD arrest and CompStat crime data, and MTA subway stations.</li>
+            <li>Kept only ZIP codes with at least 10 sales, so a few unusual sales could not drive a ZIP's median.</li>
+            <li>Turned school rankings into a score (101 minus the average rank in the ZIP), so a higher number means better schools.</li>
+          </ul>
+        </details>
       </div>
     </section>
 
     <section id="build">
       <div class="wrap">
-        <h2>How it was built</h2>
-        <ul>
-          <li><span class="num">Spatial join:</span> matched each ZIP code's center point to its nearest subway station with a KD-Tree (SciPy cKDTree), then stored the distance in miles. The same method assigned 279,000 arrest records to their nearest ZIP code.</li>
-          <li><span class="num">Deployment:</span> reduced the master sales file to about 2 MB by keeping only the columns the app uses, so the app could run on Render's free tier.</li>
-          <li><span class="num">Map color scale:</span> fixed the price range from $300K to $1.8M, so moving the year slider shows real price growth instead of rescaling the colors each time.</li>
-          <li><span class="num">Linked filters:</span> the year slider and borough filter link 7 charts, including the map, the trend line, and the four factor charts. The monthly section can follow them or be set on its own.</li>
-          <li><span class="num">Speed:</span> added server-side caching so repeated filter combinations load faster.</li>
-        </ul>
+        <div class="eyebrow">04 · How it was built</div>
+        <h2>A Plotly Dash app small enough for Render's free tier</h2>
+        <p>The app links seven charts to the same year and borough filters, uses a KD-Tree to match each ZIP code to its nearest subway station and each arrest to its nearest ZIP code, and runs from a 2 MB data file.</p>
+        <details class="more">
+          <summary>Technical details</summary>
+          <ul class="list">
+            <li><span class="num">Spatial join:</span> matched each ZIP code's center point to its nearest subway station with a KD-Tree (SciPy cKDTree), then stored the distance in miles. The same method assigned 279,000 arrest records to their nearest ZIP code.</li>
+            <li><span class="num">Deployment:</span> reduced the master sales file to about 2 MB by keeping only the columns the app uses, so the app could run on Render's free tier.</li>
+            <li><span class="num">Map color scale:</span> fixed the price range from $300K to $1.8M, so moving the year slider shows real price growth instead of rescaling the colors each time.</li>
+            <li><span class="num">Linked filters:</span> the year slider and borough filter link 7 charts, including the map, the trend line, and the four factor charts. The monthly section can follow them or be set on its own.</li>
+            <li><span class="num">Speed:</span> added server-side caching so repeated filter combinations load faster.</li>
+          </ul>
+        </details>
       </div>
     </section>
 
     <section id="findings">
       <div class="wrap">
-        <h2>What we found</h2>
+        <div class="eyebrow">05 · Findings</div>
+        <h2>What the data shows</h2>
 
-        <h3>Prices rose 80% in twelve years, but not evenly</h3>
+        <h3 id="f-prices"><span class="tag">Price trend</span>Prices rose 80% in twelve years, and Brooklyn doubled</h3>
         <p>The citywide median sale price went from <span class="num">$540,000</span> in 2013 to <span class="num">$970,000</span> in 2025. Brooklyn grew the fastest and doubled. Manhattan is still the most expensive borough, but it grew the least and has been close to flat since 2016.</p>
+        <div class="tbl-scroll">
         <table>
           <thead><tr><th>Borough</th><th class="r">2013 median</th><th class="r">2025 median</th><th class="r">Change</th></tr></thead>
           <tbody>
@@ -212,17 +302,15 @@
             <tr><td>Manhattan</td><td class="r">$1,270,000</td><td class="r">$1,725,000</td><td class="r">+36%</td></tr>
           </tbody>
         </table>
-      </div>
-      <div class="wrap wide">
+        </div>
         <figure>
-          <img src="images/line.jpg" alt="Line chart of median sale price by borough from 2013 to 2025" loading="lazy">
+          <a class="zoom" href="images/line.jpg"><img src="images/line.jpg" alt="Line chart of median sale price by borough from 2013 to 2025" loading="lazy"></a>
           <figcaption>Median sale price by borough. The shaded band marks 2020 to 2021.</figcaption>
         </figure>
-      </div>
 
-      <div class="wrap">
-        <h3>Income matters most, crime barely shows up</h3>
+        <h3 id="f-factors"><span class="tag">Factors</span>Income tracks prices most closely; arrests barely do</h3>
         <p>At the ZIP code level, household income had the strongest link with sale prices. Total arrests had almost no relationship at all.</p>
+        <div class="tbl-scroll">
         <table>
           <thead><tr><th>Factor</th><th class="r">Correlation with median price (r)</th></tr></thead>
           <tbody>
@@ -232,40 +320,35 @@
             <tr><td>Total arrests</td><td class="r">&minus;0.07</td></tr>
           </tbody>
         </table>
+        </div>
         <p class="note">Crimes per 10,000 people showed a positive correlation (+0.25), which looks backwards. It mostly comes from Manhattan, where prices are high and many arrests happen in areas with few residents, so the per-person rate is inflated. This is a reminder that a correlation on its own can mislead.</p>
-      </div>
-      <div class="wrap wide">
         <figure>
-          <img src="images/income.jpg" alt="Scatter plot of median household income against median sale price by ZIP code" loading="lazy">
+          <a class="zoom" href="images/income.jpg"><img src="images/income.jpg" alt="Scatter plot of median household income against median sale price by ZIP code" loading="lazy"></a>
           <figcaption>Household income vs. median sale price. Each bubble is a ZIP code, sized by number of sales.</figcaption>
         </figure>
         <div class="fig-grid">
           <figure>
-            <img src="images/school.jpg" alt="Scatter plot of school quality score against median sale price by ZIP code" loading="lazy">
+            <a class="zoom" href="images/school.jpg"><img src="images/school.jpg" alt="Scatter plot of school quality score against median sale price by ZIP code" loading="lazy"></a>
             <figcaption>School quality vs. median sale price.</figcaption>
           </figure>
           <figure>
-            <img src="images/subway.jpg" alt="Scatter plot of distance to the nearest subway station against median sale price by ZIP code" loading="lazy">
+            <a class="zoom" href="images/subway.jpg"><img src="images/subway.jpg" alt="Scatter plot of distance to the nearest subway station against median sale price by ZIP code" loading="lazy"></a>
             <figcaption>Distance to the nearest subway vs. median sale price.</figcaption>
           </figure>
         </div>
         <figure>
-          <img src="images/crime.jpg" alt="Scatter plot of total arrests against median sale price by ZIP code" loading="lazy">
+          <a class="zoom" href="images/crime.jpg"><img src="images/crime.jpg" alt="Scatter plot of total arrests against median sale price by ZIP code" loading="lazy"></a>
           <figcaption>Total arrests vs. median sale price. The trend line is nearly flat.</figcaption>
         </figure>
-      </div>
 
-      <div class="wrap">
-        <h3>Summer is the busiest season</h3>
+        <h3 id="f-season"><span class="tag">Seasonality</span>June has the most sales and the highest prices</h3>
         <p>June had the most sales, and the citywide median price was also highest in June, at about $779,000. February was the slowest month. Sales volume also swung by year: it dropped to about 29,000 in 2020, then jumped to a peak of about 62,000 in 2022.</p>
-      </div>
-      <div class="wrap wide">
         <figure>
-          <img src="images/seasonal.jpg" alt="Monthly chart of number of transactions and median sale price" loading="lazy">
+          <a class="zoom" href="images/seasonal.jpg"><img src="images/seasonal.jpg" alt="Monthly chart of number of transactions and median sale price" loading="lazy"></a>
           <figcaption>Transactions and median sale price by month, all years combined.</figcaption>
         </figure>
         <figure>
-          <img src="images/kpi-monthly.jpg" alt="Monthly summary cards: lowest median price in February, highest volume in June" loading="lazy">
+          <a class="zoom" href="images/kpi-monthly.jpg"><img src="images/kpi-monthly.jpg" alt="Monthly summary cards: lowest median price in February, highest volume in June" loading="lazy"></a>
           <figcaption>The monthly summary cards: prices are about 8% higher in June than in February, and sales volume is 29% lower in February.</figcaption>
         </figure>
       </div>
@@ -273,8 +356,9 @@
 
     <section id="recs">
       <div class="wrap">
-        <h2>Recommendations</h2>
-        <ul>
+        <div class="eyebrow">06 · Recommendations</div>
+        <h2>Winter means less competition; June means the most buyers</h2>
+        <ul class="list">
           <li><span class="num">Buyers with a flexible timeline:</span> February has the fewest sales, and June's median price is about 8% higher than February's. Searching in winter means less competition.</li>
           <li><span class="num">Buyers comparing boroughs:</span> the Bronx had the lowest 2025 median ($700,000) and the second fastest growth since 2013 (+92%). Queens and Staten Island are also well below Brooklyn ($1,165,000).</li>
           <li><span class="num">Buyers comparing neighborhoods:</span> income and school quality track price much more closely than arrest totals, so arrest counts alone say little about a ZIP code&rsquo;s prices.</li>
@@ -286,15 +370,16 @@
 
     <section id="limits">
       <div class="wrap">
-        <h2>Limitations</h2>
-        <ul>
+        <div class="eyebrow">07 · Limitations</div>
+        <h2>These are ZIP-level correlations, not causes</h2>
+        <ul class="list">
           <li>These are correlations. They show which factors move together with price, not what causes it.</li>
           <li>Grouping by ZIP code hides differences inside each ZIP, which can be large in New York.</li>
           <li>Income data covers 56 ZIP codes, so that chart has fewer points than the others.</li>
           <li>Arrest data is from 2025 only, while sale prices cover 2013 to 2025.</li>
         </ul>
-        <h3>Next steps</h3>
-        <ul>
+        <h3 style="border-top:0;padding-top:0;margin-top:26px">Next steps</h3>
+        <ul class="list">
           <li>A regression model that controls for borough, to separate each factor's effect from the Manhattan effect.</li>
           <li>Matching each factor to the same year as the sales.</li>
         </ul>
@@ -303,9 +388,10 @@
 
     <section id="role">
       <div class="wrap">
-        <h2>My role</h2>
+        <div class="eyebrow">08 · My role</div>
+        <h2>Data preparation, spatial joins and the dashboard</h2>
         <p>This was a four-person team project. Jiahuan Wu and I built the dashboard together, and Victor Louie and Chhin Lama prepared the final presentation and speech script.</p>
-        <ul>
+        <ul class="list">
           <li><span class="num">Data preparation:</span> created, cleaned, and joined the datasets. This was the largest part of the work.</li>
           <li><span class="num">Spatial joins:</span> ran the KD-Tree joins that matched each ZIP code to its nearest subway station and each arrest record to its nearest ZIP code.</li>
           <li><span class="num">Dashboard:</span> built the layout, the sections, and the filters that link the charts.</li>
@@ -318,9 +404,41 @@
   <footer>
     <div class="wrap">
       <strong>Xixi (Cecilia) Lin</strong> &nbsp;© 2026
+      <p style="margin-top:6px"><a href="index.html#projects" style="color:var(--muted)">&larr; Back to all projects</a></p>
     </div>
   </footer>
 
+  <script>
+  (function () {
+    // Contents: mark the section in view (sub-items only inside their own section)
+    var links = Array.prototype.slice.call(document.querySelectorAll(".side a, .toc-bar a"));
+    var ids = []; links.forEach(function (a) { var id = a.getAttribute("href").slice(1); if (ids.indexOf(id) < 0) ids.push(id); });
+    var targets = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    function onScroll() {
+      var y = window.scrollY + 140, current = null, currentSub = null;
+      targets.forEach(function (t) {
+        if (t.getBoundingClientRect().top + window.scrollY <= y) {
+          if (t.tagName === "H3") currentSub = t.id; else { current = t.id; currentSub = null; }
+        }
+      });
+      if (currentSub) {
+        var sec = document.getElementById(currentSub).closest("section");
+        if (!sec || sec.id !== current) currentSub = null;
+      }
+      links.forEach(function (a) {
+        var id = a.getAttribute("href").slice(1);
+        a.classList.toggle("active", id === current || id === currentSub);
+      });
+      var bar = document.querySelector(".toc-bar a.active");
+      if (bar && getComputedStyle(document.querySelector(".toc-bar")).display !== "none") {
+        var ol = bar.parentNode.parentNode, lft = bar.offsetLeft - 20;
+        if (lft < ol.scrollLeft || lft + bar.offsetWidth > ol.scrollLeft + ol.clientWidth) ol.scrollTo({ left: lft, behavior: "smooth" });
+      }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
+  </script>
 <script data-goatcounter="https://xixilin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

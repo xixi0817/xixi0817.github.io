@@ -20,19 +20,43 @@
       --accent: #c9a46a;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 116px; }
     body { font-family: "DM Sans", sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; font-size: 16px; }
     a { color: var(--ink); }
     .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-    .wide { max-width: 960px; }
 
-    nav { position: sticky; top: 0; z-index: 10; background: var(--soft); box-shadow: 0 1px 0 rgba(0,0,0,0.08); }
-    nav .wrap { max-width: 860px; display: flex; justify-content: space-between; align-items: center; height: 60px; }
-    nav .name { font-family: "DM Serif Display", serif; color: var(--ink); text-decoration: none; font-size: 18px; }
-    nav .back { color: var(--ink); text-decoration: none; font-size: 15px; }
-    nav .back:hover { color: #555; }
+    nav.top { position: sticky; top: 0; z-index: 30; background: var(--soft); box-shadow: 0 1px 0 rgba(0,0,0,0.08); }
+    nav.top .wrap { max-width: 860px; display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    nav.top .name { font-family: "DM Serif Display", serif; color: var(--ink); text-decoration: none; font-size: 18px; }
+    nav.top .back { color: var(--ink); text-decoration: none; font-size: 15px; }
+    nav.top .back:hover { color: #555; }
 
-    .intro { padding: 64px 0 40px; border-bottom: 1px solid var(--line); }
+    /* Contents: a sticky tab bar under the top nav; on wide screens it becomes a list in the left margin */
+    .toc-bar { position: sticky; top: 60px; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .toc-bar ol { list-style: none; display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    .toc-bar ol::-webkit-scrollbar { display: none; }
+    .toc-bar li { flex: none; }
+    .toc-bar a { display: block; white-space: nowrap; padding: 13px 0 10px; border-bottom: 2px solid transparent; font-size: 14px; color: var(--muted); text-decoration: none; }
+    .toc-bar a:hover { color: var(--ink); }
+    .toc-bar a.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+    .side { display: none; }
+    .body { position: relative; }
+    @media (min-width: 1200px) {
+      html { scroll-padding-top: 80px; }
+      .toc-bar { display: none; }
+      .side { display: block; position: absolute; top: 0; bottom: 0; right: calc(50% + 380px + 40px); width: 200px; }
+      .side nav { position: sticky; top: 92px; }
+      .side .label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6a35; margin-bottom: 10px; }
+      .side ol { list-style: none; border-left: 1px solid var(--line); }
+      .side ol ol { border-left: 0; margin: 0 0 6px 12px; }
+      .side a { display: block; margin-left: -1px; padding: 5px 0 5px 14px; border-left: 2px solid transparent; font-size: 14px; line-height: 1.35; color: var(--muted); text-decoration: none; }
+      .side ol ol a { font-size: 13px; padding: 4px 0 4px 10px; }
+      .side a:hover { color: var(--ink); }
+      .side a.active { color: var(--ink); border-left-color: var(--accent); font-weight: 600; }
+    }
+
+    .intro { padding: 56px 0 40px; border-bottom: 1px solid var(--line); }
     .kicker { color: #9a7a3f; letter-spacing: 3px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
     h1 { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 42px; line-height: 1.15; color: var(--ink); margin: 12px 0 14px; }
     .lead { font-size: 19px; color: #333; }
@@ -42,37 +66,56 @@
     .btn.solid, .btn:hover { background: var(--ink); color: #fff; }
     .actions:hover .btn.solid:not(:hover) { background: transparent; color: var(--ink); }
 
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 36px; }
+    .keyf { margin-top: 28px; background: var(--soft); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px 22px; }
+    .keyf .keyf-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6a35; margin-bottom: 8px; }
+    .keyf ul { margin: 0; padding-left: 18px; }
+    .keyf li { font-size: 15px; line-height: 1.6; margin: 4px 0; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
     .stat { background: var(--soft); border-radius: 10px; padding: 16px 18px; }
     .stat b { display: block; font-family: "DM Serif Display", serif; font-weight: 400; font-size: 28px; color: var(--ink); line-height: 1.2; }
     .stat span { font-size: 13px; color: var(--muted); }
 
     section { padding: 48px 0; border-bottom: 1px solid var(--line); }
-    h2 { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 28px; color: var(--ink); margin-bottom: 18px; }
-    h3 { font-size: 17px; color: var(--ink); margin: 26px 0 8px; }
-    p + p { margin-top: 14px; }
-    ul { padding-left: 20px; margin-top: 10px; }
-    li + li { margin-top: 8px; }
+    h2 { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 28px; line-height: 1.25; color: var(--ink); margin-bottom: 6px; }
+    .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6a35; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    h2 + p, h2 + ul, h2 + table, h2 + .tbl-scroll { margin-top: 14px; }
+    h3 { font-size: 19px; line-height: 1.35; color: var(--ink); margin: 40px 0 8px; padding-top: 22px; border-top: 1px solid var(--line); }
+    h3:first-of-type { border-top: 0; padding-top: 0; margin-top: 26px; }
+    h3 .tag { display: inline-block; vertical-align: 2px; margin-right: 8px; padding: 1px 8px; border-radius: 50px; background: var(--soft); color: #8a6a35; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
+    p + p, table + p, .tbl-scroll + p, figure + p { margin-top: 14px; }
+    ul.list { padding-left: 20px; margin-top: 10px; }
+    ul.list li + li { margin-top: 8px; }
     .num { font-weight: 600; color: var(--ink); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
 
-    figure { margin: 28px 0 8px; }
-    figure img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 36px rgba(0,0,0,0.07); }
+    figure { margin: 24px 0 8px; }
+    figure img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 10px; }
+    figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+    .zoom { display: block; }
     .fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .fig-grid figure { margin-bottom: 0; }
-    .includes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; padding-left: 0; list-style: none; }
-    .includes li { margin: 0; padding-left: 14px; border-left: 2px solid var(--line); }
-    .includes b { display: block; color: var(--ink); font-weight: 600; }
-    figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
 
     table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 15px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { font-size: 13px; color: var(--muted); font-weight: 500; }
-    td.r { text-align: right; font-variant-numeric: tabular-nums; }
-    th.r { text-align: right; }
+    td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+    td.r { white-space: nowrap; }
+    .tbl-scroll { overflow-x: auto; }
 
-    table + p { margin-top: 16px; }
-    .note { background: var(--soft); border-left: 3px solid var(--accent); padding: 14px 18px; margin-top: 18px; font-size: 15px; }
-    .todo { background: #fff6e0; border: 1px dashed #d9b36b; padding: 14px 18px; border-radius: 8px; font-size: 15px; }
+    .note { background: var(--soft); border-left: 3px solid var(--accent); padding: 14px 18px; margin-top: 18px; font-size: 15px; border-radius: 0 8px 8px 0; }
+
+    /* Folded details */
+    details.more { margin: 14px 0 4px; font-size: 15px; }
+    details.more summary { cursor: pointer; list-style: none; font-size: 14px; font-weight: 600; color: var(--muted); padding: 4px 0; }
+    details.more summary::-webkit-details-marker { display: none; }
+    details.more summary::before { content: ""; display: inline-block; border-left: 5px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent; margin-right: 8px; vertical-align: 1px; transition: transform .15s; }
+    details.more[open] summary::before { transform: rotate(90deg); }
+    details.more summary:hover { color: var(--ink); }
+    details.more[open] { padding-left: 14px; border-left: 2px solid var(--line); }
+    details.more[open] summary { margin-left: -14px; padding-left: 14px; }
+    details.more > *:not(summary) { margin-top: 10px; }
 
     footer { background: var(--soft); color: var(--muted); padding: 40px 0 60px; font-size: 14px; }
     footer .wrap { max-width: 860px; }
@@ -80,28 +123,59 @@
 
     @media (max-width: 743px) {
       h1 { font-size: 32px; }
+      h2 { font-size: 25px; }
       .lead { font-size: 17px; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .fig-grid, .includes { grid-template-columns: 1fr; }
-      nav .name { font-size: 16px; }
+      nav.top .name { font-size: 16px; }
       table { font-size: 14px; }
     }
-    .keyf { margin-top: 28px; background: var(--soft); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px 22px; }
-    .keyf .keyf-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6a35; margin-bottom: 8px; }
-    .keyf ul { margin: 0; padding-left: 18px; }
-    .keyf li { font-size: 15px; line-height: 1.6; margin: 4px 0; }
   </style>
 </head>
 <body>
 
-  <nav>
+  <nav class="top">
     <div class="wrap">
       <a class="name" href="index.html">Xixi (Cecilia) Lin</a>
       <a class="back" href="index.html#projects">&larr; All projects</a>
     </div>
   </nav>
 
-  <main>
+  <div class="toc-bar" aria-label="Contents">
+    <ol>
+      <li><a href="#question">Question</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#association">Association tests</a></li>
+      <li><a href="#models">Regression</a></li>
+      <li><a href="#forecast">Forecast</a></li>
+      <li><a href="#limits">What it means</a></li>
+      <li><a href="#recs">Recommendations</a></li>
+      <li><a href="#role">My role</a></li>
+    </ol>
+  </div>
+
+  <main class="body">
+    <aside class="side" aria-label="Contents">
+      <nav>
+        <div class="label">Contents</div>
+        <ol>
+          <li><a href="#question">The question</a></li>
+          <li><a href="#data">Data</a></li>
+          <li><a href="#association">Association tests</a></li>
+          <li><a href="#models">Regression models</a></li>
+          <li><a href="#forecast">12-week forecast</a></li>
+          <li><a href="#limits">What the results mean</a>
+            <ol>
+              <li><a href="#m-limits">Limitations</a></li>
+              <li><a href="#m-store">Follow-up: Store</a></li>
+            </ol>
+          </li>
+          <li><a href="#recs">Recommendations</a></li>
+          <li><a href="#role">My role</a></li>
+        </ol>
+      </nav>
+    </aside>
+
     <div class="intro">
       <div class="wrap">
         <div class="kicker">Project · Statistical Modeling</div>
@@ -130,7 +204,8 @@
 
     <section id="question">
       <div class="wrap">
-        <h2>The question</h2>
+        <div class="eyebrow">01 · The question</div>
+        <h2>Five outside factors, tested four ways</h2>
         <p>Retail sales move with the economy and the calendar. I wanted to test which of five outside factors had a measurable relationship with a store's weekly sales: temperature, fuel price, the Consumer Price Index (CPI), the unemployment rate, and whether the week included a holiday.</p>
         <p>The work had four parts: association tests for each factor, three linear regression models compared side by side, Lasso and Ridge regression as a check on the full model, and an ARIMA model to forecast the next 12 weeks.</p>
       </div>
@@ -138,8 +213,10 @@
 
     <section id="data">
       <div class="wrap">
-        <h2>Data</h2>
+        <div class="eyebrow">02 · Data</div>
+        <h2>6,434 store weeks with no missing values</h2>
         <p>The Walmart Store Sales dataset from <a href="https://www.kaggle.com/datasets/yasserh/walmart-dataset">Kaggle</a> has one row per store per week.</p>
+        <div class="tbl-scroll">
         <table>
           <thead><tr><th>Variable</th><th>What it measures</th></tr></thead>
           <tbody>
@@ -151,20 +228,25 @@
             <tr><td>Unemployment</td><td>Unemployment rate in the region, %</td></tr>
           </tbody>
         </table>
-        <h3>Cleaning</h3>
-        <ul>
-          <li>Checked all columns for missing values. There were none.</li>
-          <li>Removed one row with a temperature of &minus;2.06&deg;F, which left 6,434 rows.</li>
-          <li>Converted Store and Holiday_Flag to factors, since they are labels and not quantities.</li>
-          <li>Weekly sales are right-skewed. The median store week is about $961K, and the top weeks reach $3.8M.</li>
-        </ul>
+        </div>
+        <details class="more">
+          <summary>How the data was cleaned</summary>
+          <ul class="list">
+            <li>Checked all columns for missing values. There were none.</li>
+            <li>Removed one row with a temperature of &minus;2.06&deg;F, which left 6,434 rows.</li>
+            <li>Converted Store and Holiday_Flag to factors, since they are labels and not quantities.</li>
+            <li>Weekly sales are right-skewed. The median store week is about $961K, and the top weeks reach $3.8M.</li>
+          </ul>
+        </details>
       </div>
     </section>
 
     <section id="association">
       <div class="wrap">
-        <h2>Association tests</h2>
+        <div class="eyebrow">03 · Association tests</div>
+        <h2>Unemployment had the strongest link, but every correlation was small</h2>
         <p>I tested each factor against weekly sales on its own, with correlation tests for the numeric factors and an ANOVA for the holiday flag. Four of the five were statistically significant, but every correlation was small.</p>
+        <div class="tbl-scroll">
         <table>
           <thead><tr><th>Factor</th><th class="r">Correlation (r)</th><th class="r">p-value</th><th>Result</th></tr></thead>
           <tbody>
@@ -175,27 +257,28 @@
             <tr><td>Holiday week</td><td class="r">F = 8.75</td><td class="r">0.003</td><td>Significant</td></tr>
           </tbody>
         </table>
-      </div>
-      <div class="wrap wide">
+        </div>
         <figure>
-          <img src="images/walmart-unemployment.jpg" alt="Scatter plot of unemployment rate against weekly sales with a downward regression line" loading="lazy">
+          <a class="zoom" href="images/walmart-unemployment.jpg"><img src="images/walmart-unemployment.jpg" alt="Scatter plot of unemployment rate against weekly sales with a downward regression line" loading="lazy"></a>
           <figcaption>Unemployment rate vs. weekly sales. Each point is one store week.</figcaption>
         </figure>
         <figure>
-            <img src="images/walmart-holiday.jpg" alt="Box plot of weekly sales for non-holiday and holiday weeks" loading="lazy">
-            <figcaption>Holiday weeks have a higher median: about $1.02M vs. $956K.</figcaption>
-          </figure>
-          <figure>
-            <img src="images/walmart-cpi.jpg" alt="Scatter plot of CPI against weekly sales showing three separate clusters" loading="lazy">
-            <figcaption>CPI falls into three clusters, which reflect different regional markets.</figcaption>
-          </figure>
+          <a class="zoom" href="images/walmart-holiday.jpg"><img src="images/walmart-holiday.jpg" alt="Box plot of weekly sales for non-holiday and holiday weeks" loading="lazy"></a>
+          <figcaption>Holiday weeks have a higher median: about $1.02M vs. $956K.</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="images/walmart-cpi.jpg"><img src="images/walmart-cpi.jpg" alt="Scatter plot of CPI against weekly sales showing three separate clusters" loading="lazy"></a>
+          <figcaption>CPI falls into three clusters, which reflect different regional markets.</figcaption>
+        </figure>
       </div>
     </section>
 
     <section id="models">
       <div class="wrap">
-        <h2>Regression models</h2>
+        <div class="eyebrow">04 · Regression models</div>
+        <h2>Economic factors explain only about 2.5% of weekly sales</h2>
         <p>I built three linear regression models and compared them on R&sup2;, RMSE, and AIC.</p>
+        <div class="tbl-scroll">
         <table>
           <thead><tr><th>Model</th><th>Predictors</th><th class="r">R&sup2;</th><th class="r">RMSE</th><th class="r">AIC</th></tr></thead>
           <tbody>
@@ -204,11 +287,13 @@
             <tr><td>3</td><td>CPI, Unemployment, Holiday</td><td class="r">2.48%</td><td class="r">$557,302</td><td class="r">188,524</td></tr>
           </tbody>
         </table>
+        </div>
         <p>In Model 2, temperature (p = 0.065) and fuel price (p = 0.52) were not significant. Dropping them gave Model 3, which has almost the same R&sup2;, RMSE, and AIC with two fewer predictors, so I chose Model 3 as the final model.</p>
 
-        <h3>Model 3 coefficients</h3>
+        <h3>A holiday week goes with about $84K more; one point of unemployment with about $42.5K less</h3>
+        <div class="tbl-scroll">
         <table>
-          <thead><tr><th>Term</th><th class="r">Estimate</th><th class="r">95% CI</th><th class="r">p-value</th></tr></thead>
+          <thead><tr><th>Model 3 term</th><th class="r">Estimate</th><th class="r">95% CI</th><th class="r">p-value</th></tr></thead>
           <tbody>
             <tr><td>Intercept</td><td class="r">$1,664,629</td><td class="r">$1,564,206 to $1,765,053</td><td class="r">&lt; 0.001</td></tr>
             <tr><td>CPI (per point)</td><td class="r">&minus;$1,652</td><td class="r">&minus;$2,015 to &minus;$1,288</td><td class="r">&lt; 0.001</td></tr>
@@ -216,34 +301,32 @@
             <tr><td>Holiday week</td><td class="r">+$84,439</td><td class="r">$31,017 to $137,861</td><td class="r">0.002</td></tr>
           </tbody>
         </table>
+        </div>
         <p>Holding the other factors constant, a one-point rise in unemployment goes with about $42.5K less in weekly sales per store, and a holiday week goes with about $84.4K more.</p>
-
-        <h3>Lasso and Ridge</h3>
-        <p>I fit Lasso and Ridge regression on all five factors with <code>cv.glmnet</code>, using cross-validation to choose lambda. Both landed at R&sup2; = 2.54% and RMSE of about $557,110, the same as Model 2. Regularization did not change the result, which suggests the predictors are not strongly correlated with each other.</p>
-
-        <h3>Holiday weeks and above-median sales</h3>
-        <p>I also split weekly sales at the median into High and Low. In holiday weeks, 54.9% of store weeks were above the median, compared with 49.6% in other weeks. A chi-square test found this difference significant (X&sup2; = 4.42, p = 0.036).</p>
+        <details class="more">
+          <summary>Checks: Lasso, Ridge and a chi-square test</summary>
+          <p><b>Lasso and Ridge.</b> I fit Lasso and Ridge regression on all five factors with <code>cv.glmnet</code>, using cross-validation to choose lambda. Both landed at R&sup2; = 2.54% and RMSE of about $557,110, the same as Model 2. Regularization did not change the result, which suggests the predictors are not strongly correlated with each other.</p>
+          <p><b>Holiday weeks and above-median sales.</b> I also split weekly sales at the median into High and Low. In holiday weeks, 54.9% of store weeks were above the median, compared with 49.6% in other weeks. A chi-square test found this difference significant (X&sup2; = 4.42, p = 0.036).</p>
+        </details>
       </div>
     </section>
 
     <section id="forecast">
       <div class="wrap">
-        <h2>Forecasting the next 12 weeks</h2>
+        <div class="eyebrow">05 · 12-week forecast</div>
+        <h2>The forecast repeats the holiday peak, then falls back in January</h2>
         <p>For the time series, I averaged weekly sales across all 45 stores, which gave 143 weeks. Average sales sit near $1.0M most of the year and jump in late November and December. The two highest weeks were the weeks before Christmas in 2010 ($1.80M) and 2011 ($1.71M).</p>
-      </div>
-      <div class="wrap wide">
         <figure>
-          <img src="images/walmart-trend.jpg" alt="Line chart of average weekly sales from 2010 to 2012 with a smoothed trend line" loading="lazy">
+          <a class="zoom" href="images/walmart-trend.jpg"><img src="images/walmart-trend.jpg" alt="Line chart of average weekly sales from 2010 to 2012 with a smoothed trend line" loading="lazy"></a>
           <figcaption>Average weekly sales across all stores, with a LOESS trend line.</figcaption>
         </figure>
-      </div>
-      <div class="wrap">
-        <p><code>auto.arima</code> selected ARIMA(1,1,1)(0,1,0)[52], a model with a 52-week seasonal difference. On the training data it had an RMSE of $32,249 and a mean absolute percentage error of 1.7%.</p>
         <p>The 12-week forecast from November 2012 to January 2013 repeats the holiday pattern of the two earlier years: a Thanksgiving week near $1.50M, a pre-Christmas week near $1.73M, and then a return to about $950K in January.</p>
-      </div>
-      <div class="wrap wide">
+        <details class="more">
+          <summary>Model details</summary>
+          <p><code>auto.arima</code> selected ARIMA(1,1,1)(0,1,0)[52], a model with a 52-week seasonal difference. On the training data it had an RMSE of $32,249 and a mean absolute percentage error of 1.7%.</p>
+        </details>
         <figure>
-          <img src="images/walmart-forecast.jpg" alt="ARIMA forecast of average weekly sales for the next 12 weeks with 80% and 95% intervals" loading="lazy">
+          <a class="zoom" href="images/walmart-forecast.jpg"><img src="images/walmart-forecast.jpg" alt="ARIMA forecast of average weekly sales for the next 12 weeks with 80% and 95% intervals" loading="lazy"></a>
           <figcaption>ARIMA forecast for the next 12 weeks, with 80% and 95% intervals. Revised November 2026: the month labels on the x-axis were corrected.</figcaption>
         </figure>
       </div>
@@ -251,25 +334,24 @@
 
     <section id="limits">
       <div class="wrap">
-        <h2>What the results mean</h2>
-        <ul>
+        <div class="eyebrow">06 · What the results mean</div>
+        <h2>Store explains far more of weekly sales than the economy does</h2>
+        <ul class="list">
           <li>Unemployment had the largest effect of the five factors, and holiday weeks had a clear positive effect.</li>
           <li>Fuel price and temperature did not add anything once the other factors were in the model.</li>
           <li>The best model explains only about 2.5% of the variation in weekly sales. The outside factors in this dataset are real but small. Most of the variation comes from things the models did not include, such as store size, location, and promotions.</li>
         </ul>
-        <h3>Limitations</h3>
-        <ul>
+        <h3 id="m-limits">Limitations</h3>
+        <ul class="list">
           <li>These are associations, not causes.</li>
           <li>The models used regional factors only and did not include Store as a predictor, so large and small stores were treated the same.</li>
           <li>The ARIMA model was fit to the average of all stores, so it does not forecast any single store.</li>
         </ul>
-        <h3>Follow-up check (added November 2026)</h3>
-        <p>Adding Store as a factor to Model 3 raises R&sup2; from 2.5% to about 92%. This was not part of the original analysis, but it shows that which store a row comes from explains far more of weekly sales than the economic factors do.</p>
+        <h3 id="m-store">Follow-up check: adding Store raises R&sup2; to about 92%</h3>
+        <p>Added November 2026. Adding Store as a factor to Model 3 raises R&sup2; from 2.5% to about 92%. This was not part of the original analysis, but it shows that which store a row comes from explains far more of weekly sales than the economic factors do.</p>
         <p>The chart below shows why. Average weekly sales range from about $260K at Store 33 to about $2.11M at Store 20, roughly eight times as much. Differences between stores this large are much bigger than the effect of CPI, unemployment, or holidays.</p>
-      </div>
-      <div class="wrap wide">
         <figure>
-          <img src="images/walmart-stores.jpg" alt="Bar chart of average weekly sales for each of the 45 stores, sorted from lowest to highest, with the overall average marked" loading="lazy">
+          <a class="zoom" href="images/walmart-stores.jpg"><img src="images/walmart-stores.jpg" alt="Bar chart of average weekly sales for each of the 45 stores, sorted from lowest to highest, with the overall average marked" loading="lazy"></a>
           <figcaption>Average weekly sales by store, sorted from lowest to highest. The red line is the average across all stores. Added November 2026.</figcaption>
         </figure>
       </div>
@@ -277,8 +359,9 @@
 
     <section id="recs">
       <div class="wrap">
-        <h2>Recommendations</h2>
-        <ul>
+        <div class="eyebrow">07 · Recommendations</div>
+        <h2>Plan around the holidays and set targets store by store</h2>
+        <ul class="list">
           <li><span class="num">Store operations teams:</span> plan staffing and inventory around Thanksgiving and the weeks before Christmas. These are the most predictable peaks, with the forecast near $1.50M and $1.73M against about $1.0M in a typical week.</li>
           <li><span class="num">Regional managers:</span> set sales targets store by store instead of from regional economic data. Store explains far more of weekly sales than the economic factors, and average weekly sales range from about $260K to $2.11M.</li>
           <li><span class="num">Planning teams:</span> treat rising unemployment as a small signal. One point of unemployment goes with about $42.5K a week, roughly 4% of a typical $961K store week.</li>
@@ -290,9 +373,9 @@
 
     <section id="role">
       <div class="wrap">
-        <h2>My role</h2>
-        <p>Individual project.</p>
-        <ul>
+        <div class="eyebrow">08 · My role</div>
+        <h2>Individual project, from data cleaning to presentation</h2>
+        <ul class="list">
           <li>Chose the dataset and cleaned the data.</li>
           <li>Ran the association tests.</li>
           <li>Built the regression models, Lasso and Ridge, and the ARIMA forecast.</li>
@@ -306,9 +389,41 @@
   <footer>
     <div class="wrap">
       <strong>Xixi (Cecilia) Lin</strong> &nbsp;© 2026
+      <p style="margin-top:6px"><a href="index.html#projects" style="color:var(--muted)">&larr; Back to all projects</a></p>
     </div>
   </footer>
 
+  <script>
+  (function () {
+    // Contents: mark the section in view (sub-items only inside their own section)
+    var links = Array.prototype.slice.call(document.querySelectorAll(".side a, .toc-bar a"));
+    var ids = []; links.forEach(function (a) { var id = a.getAttribute("href").slice(1); if (ids.indexOf(id) < 0) ids.push(id); });
+    var targets = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    function onScroll() {
+      var y = window.scrollY + 140, current = null, currentSub = null;
+      targets.forEach(function (t) {
+        if (t.getBoundingClientRect().top + window.scrollY <= y) {
+          if (t.tagName === "H3") currentSub = t.id; else { current = t.id; currentSub = null; }
+        }
+      });
+      if (currentSub) {
+        var sec = document.getElementById(currentSub).closest("section");
+        if (!sec || sec.id !== current) currentSub = null;
+      }
+      links.forEach(function (a) {
+        var id = a.getAttribute("href").slice(1);
+        a.classList.toggle("active", id === current || id === currentSub);
+      });
+      var bar = document.querySelector(".toc-bar a.active");
+      if (bar && getComputedStyle(document.querySelector(".toc-bar")).display !== "none") {
+        var ol = bar.parentNode.parentNode, lft = bar.offsetLeft - 20;
+        if (lft < ol.scrollLeft || lft + bar.offsetWidth > ol.scrollLeft + ol.clientWidth) ol.scrollTo({ left: lft, behavior: "smooth" });
+      }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
+  </script>
 <script data-goatcounter="https://xixilin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
